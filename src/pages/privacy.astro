@@ -9,53 +9,76 @@ import ShareFeedback from '@components/ShareFeedback.astro';
   title="Privacy — WordPress Core AI"
   description="How this site measures aggregate, anonymous interaction."
 >
-  <a href="#main" class="skip-link">Skip to content</a>
+  <a href="#main" class="skip-link">
+    Skip to content
+  </a>
   <SiteHeader />
 
   <main id="main" class="privacy">
     <h1>Privacy Policy</h1>
 
-    <p><strong>This site measures aggregate, anonymous interaction.</strong> It does
-    not use cookies and does not attempt to identify you.</p>
+    <p>
+      <strong>This site measures aggregate, anonymous interaction.</strong> It does not use cookies
+      and does not attempt to identify you.
+    </p>
 
     <h2>What we measure</h2>
     <p>Three event kinds only:</p>
     <ul>
-      <li><code>click_outbound</code> — when you follow any link to another site (a project repo, the team blog, Slack, etc.).</li>
-      <li><code>click_internal</code> — when you navigate between pages on this site (a project card, the privacy page, the back link, etc.).</li>
-      <li><code>click_feedback</code> — when you open the feedback form.</li>
+      <li>
+        <code>click_outbound</code> — when you follow any link to another site (a project repo, the
+        team blog, Slack, etc.).
+      </li>
+      <li>
+        <code>click_internal</code> — when you navigate between pages on this site (a project card,
+        the privacy page, the back link, etc.).
+      </li>
+      <li>
+        <code>click_feedback</code> — when you open the feedback form.
+      </li>
     </ul>
-    <p>Each event records three things: the event kind, the project or page it
-    relates to (one of the six project slugs, or <code>site</code> for site-wide
-    links), and a stable identifier for the specific link. The time of the click
-    is also recorded automatically. That is the entire payload.</p>
+    <p>
+      Each event records three things: the event kind, the project or page it relates to (one of the
+      six project slugs, or <code>site</code> for site-wide links), and a stable identifier for the
+      specific link. The time of the click is also recorded automatically. That is the entire
+      payload.
+    </p>
 
     <h2>How it works</h2>
-    <p>When you click a tracked link, your browser fires a small JSON payload to
-    a Cloudflare Worker via
-    <a
-      href="https://developer.mozilla.org/en-US/docs/Web/API/Navigator/sendBeacon"
-      data-track-event="click_outbound"
-      data-track-project="site"
-      data-track-target="mdn-sendbeacon"
-    ><code>navigator.sendBeacon</code></a>.
-    The worker writes the event to Cloudflare Analytics Engine as a single
-    counter increment and returns immediately. The link opens its real
-    destination directly — there is no redirect through the worker.</p>
+    <p>
+      When you click a tracked link, your browser fires a small JSON payload to a Cloudflare Worker
+      via
+      <a
+        href="https://developer.mozilla.org/en-US/docs/Web/API/Navigator/sendBeacon"
+        data-track-event="click_outbound"
+        data-track-project="site"
+        data-track-target="mdn-sendbeacon"
+      >
+        <code>navigator.sendBeacon</code>
+      </a>
+      . The worker writes the event to Cloudflare Analytics Engine as a single counter increment and
+      returns immediately. The link opens its real destination directly — there is no redirect
+      through the worker.
+    </p>
 
-    <p>If JavaScript is disabled, links still work normally; the click simply
-    isn't counted.</p>
+    <p>If JavaScript is disabled, links still work normally; the click simply isn't counted.</p>
 
-    <p>The worker's source code is open and readable in the
-    <a
-      href="https://github.com/wcus-ai/wcus-ai.github.io/tree/main/worker"
-      data-track-event="click_outbound"
-      data-track-project="site"
-      data-track-target="worker-source"
-    ><code>/worker/</code> directory</a>
-    of this site's repository.</p>
+    <p>
+      The worker's source code is open and readable in the
+      <a
+        href="https://github.com/wcus-ai/wcus-ai.github.io/tree/main/worker"
+        data-track-event="click_outbound"
+        data-track-project="site"
+        data-track-target="worker-source"
+      >
+        <code>/worker/</code> directory
+      </a>
+      of this site's repository.
+    </p>
 
-    <h2>What we <strong>do not</strong> track</h2>
+    <h2>
+      What we <strong>do not</strong> track
+    </h2>
     <ul>
       <li>Cookies of any kind (this site sets none)</li>
       <li>IP addresses</li>
@@ -64,32 +87,42 @@ import ShareFeedback from '@components/ShareFeedback.astro';
       <li>Any identifier that could be tied to you or your device</li>
     </ul>
 
-    <p>Cloudflare, as the Worker's host, receives your IP address and user agent
-    as part of normal HTTP routing for every request the Worker processes — the
-    same as any web host. Their
-    <a
-      href="https://www.cloudflare.com/privacypolicy/"
-      data-track-event="click_outbound"
-      data-track-project="site"
-      data-track-target="cloudflare-privacy"
-    >privacy policy</a> applies
-    to that routing data. We do not receive or store that information in our
-    analytics dataset; we only see aggregate counts.</p>
+    <p>
+      Cloudflare, as the Worker's host, receives your IP address and user agent as part of normal
+      HTTP routing for every request the Worker processes — the same as any web host. Their
+      <a
+        href="https://www.cloudflare.com/privacypolicy/"
+        data-track-event="click_outbound"
+        data-track-project="site"
+        data-track-target="cloudflare-privacy"
+      >
+        privacy policy
+      </a>{' '}
+      applies to that routing data. We do not receive or store that information in our analytics
+      dataset; we only see aggregate counts.
+    </p>
 
     <h2>Why</h2>
-    <p>Aggregate counts of which projects drew interest at WordCamp US 2026 will
-    inform the WordPress Core AI Team's post-event report. The data helps the
-    team decide where to focus future WordCamp content, dev-rel, and community efforts.</p>
+    <p>
+      Aggregate counts of which projects drew interest at WordCamp US 2026 will inform the WordPress
+      Core AI Team's post-event report. The data helps the team decide where to focus future
+      WordCamp content, dev-rel, and community efforts.
+    </p>
 
     <h2>Retention</h2>
-    <p>Event data is retained in Cloudflare Analytics Engine for 3 months (we're using the <a href="https://developers.cloudflare.com/analytics/analytics-engine/limits/">free tier</a>). The aggregate counts will be
-    incorporated into the post-WCUS report. The dataset can be deleted earlier
-    on request to the Core AI Team.</p>
+    <p>
+      Event data is retained in Cloudflare Analytics Engine for 3 months (we're using the{' '}
+      <a href="https://developers.cloudflare.com/analytics/analytics-engine/limits/">free tier</a>).
+      The aggregate counts will be incorporated into the post-WCUS report. The dataset can be
+      deleted earlier on request to the Core AI Team.
+    </p>
 
     <h2>Feedback form</h2>
-    <p>The feedback form is hosted by Google Forms, which has its own privacy
-    policy. This site sends only the project name as a URL parameter; Google may
-    collect additional information per their policy.</p>
+    <p>
+      The feedback form is hosted by Google Forms, which has its own privacy policy. This site sends
+      only the project name as a URL parameter; Google may collect additional information per their
+      policy.
+    </p>
   </main>
   <ShareFeedback />
   <SiteFooter />
