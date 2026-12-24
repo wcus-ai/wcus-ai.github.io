@@ -10,7 +10,9 @@ interface Props {
 
 const { projectName, projectSlug } = Astro.props;
 
-const title = projectName ? `Got feedback on ${projectName}?` : 'Got feedback about WordPress + AI?';
+const title = projectName
+  ? `Got feedback on ${projectName}?`
+  : 'Got feedback about WordPress + AI?';
 const subject = projectName ?? 'AI in WordPress';
 
 // Google Form ID.
@@ -19,17 +21,13 @@ const FORM_ID = import.meta.env.PUBLIC_FEEDBACK_FORM_ID;
 const feedbackHref = FORM_ID ? `https://docs.google.com/forms/d/e/${FORM_ID}/viewform` : null;
 ---
 
-<section
-  class="share-feedback"
-  id="share-feedback"
-  aria-labelledby="share-feedback-heading"
->
+<section class="share-feedback" id="share-feedback" aria-labelledby="share-feedback-heading">
   <div class="share-feedback__card">
     <h2 id="share-feedback-heading">{title}</h2>
     <p class="share-feedback__lead">
-      If something about {subject} has delighted you, frustrated you, or just
-      not worked the way you expected, the Core AI Team wants to hear it. The
-      roadmap is shaped by conversations like yours.
+      If something about {subject} has delighted you, frustrated you, or just not worked the way you
+      expected, the Core AI Team wants to hear it. The roadmap is shaped by conversations like
+      yours.
     </p>
     {feedbackHref ? (
       <a

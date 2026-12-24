@@ -25,12 +25,10 @@ const { Content } = await render(project);
 const { name, tagline, links, accent_color, slug } = project.data;
 ---
 
-<Base
-  title={`${name} — WordPress Core AI`}
-  description={tagline}
-  accentColor={accent_color}
->
-  <a href="#main" class="skip-link">Skip to content</a>
+<Base title={`${name} — WordPress Core AI`} description={tagline} accentColor={accent_color}>
+  <a href="#main" class="skip-link">
+    Skip to content
+  </a>
   <SiteHeader />
 
   <main id="main" style={`--accent: ${accent_color};`}>
@@ -43,7 +41,9 @@ const { name, tagline, links, accent_color, slug } = project.data;
           data-track-event="click_internal"
           data-track-project={slug}
           data-track-target="back-to-projects"
-        >← All projects</a>
+        >
+          ← All projects
+        </a>
         <h1 class="project-detail__name">{name}</h1>
         <p class="project-detail__tagline">{tagline}</p>
       </div>
@@ -74,10 +74,7 @@ const { name, tagline, links, accent_color, slug } = project.data;
       </nav>
     </article>
 
-    <ShareFeedback
-      projectName={name}
-      projectSlug={slug}
-    />
+    <ShareFeedback projectName={name} projectSlug={slug} />
   </main>
 
   <SiteFooter />
